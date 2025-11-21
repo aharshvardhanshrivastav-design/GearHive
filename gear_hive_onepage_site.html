@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GearHive — Rent Smart. Create More.</title>
+  <meta name="description" content="GearHive — rent cameras, laptops, smartphones, consoles and audio gear at affordable prices. Premium gadgets, simple rentals, fast delivery.">
+  <meta name="keywords" content="rent gadgets, camera rental, laptop rental, smartphone hire, gaming console rental, audio gear, GearHive">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Basic SEO / Social -->
+  <meta property="og:title" content="GearHive — Rent Smart. Create More.">
+  <meta property="og:description" content="Premium gadgets, low prices, easy rentals. Cameras, phones, laptops, consoles and audio gear for creators and gamers.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&q=75&w=1200&h=630&fit=crop">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"GearHive",
+    "url":"https://gearhive.example",
+    "logo":"https://gearhive.example/logo.png",
+    "sameAs":[],
+    "contactPoint":[{"@type":"ContactPoint","telephone":"+91-XXXXXXXXXX","contactType":"customer service"}]
+  }
+  </script>
+
+  <style>
+    :root{
+      --bg:#06070a; /* near black */
+      --panel:#0b0f14;
+      --muted:#98a0b3;
+      --accent:#ffd300; /* neon yellow */
+      --accent-2:#00b3ff; /* electric blue if needed */
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --fw-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#020205);color:#e6eef8;font-family:var(--fw-sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{position:sticky;top:0;backdrop-filter: blur(6px);background:linear-gradient(180deg,rgba(6,7,10,0.6), rgba(6,7,10,0.35));border-bottom:1px solid rgba(255,255,255,0.03);z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+    .logo .mark{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#ffea70);border-radius:10px;display:inline-grid;place-items:center;color:#06070a;font-weight:800}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    nav li{font-size:14px;color:var(--muted)}
+    .cta{padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ffe27a);color:#06070a;font-weight:700}
+    .ghost{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);font-weight:600;color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:48px 0}
+    .hero-head{font-size:42px;line-height:1.02;font-weight:800}
+    .hero-sub{color:var(--muted);margin-top:12px;font-size:16px}
+    .hero-cta{margin-top:20px;display:flex;gap:12px;align-items:center}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Quick feature chips */
+    .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .chip{padding:8px 10px;border-radius:999px;background:var(--glass);font-weight:600;color:var(--muted);font-size:13px}
+
+    /* Product grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .prod{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.03)}
+    .prod h4{margin:8px 0 4px}
+    .prod p{font-size:13px;color:var(--muted);margin:0}
+    .price{font-weight:800;margin-top:8px}
+
+    /* Sections */
+    section{padding:48px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    h2.section-title{font-size:22px;margin:0 0 14px}
+    .flex{display:flex;gap:18px;align-items:flex-start}
+
+    /* Why choose us */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);border:1px solid rgba(255,255,255,0.02)}
+    .feature p{color:var(--muted);margin:8px 0 0}
+
+    /* Testimonials */
+    .testi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .testi .item{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+
+    /* FAQ */
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    details{background:var(--panel);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    form label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button.btn{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),#ffe27a);border:none;font-weight:700}
+
+    footer{padding:28px 0;color:var(--muted);font-size:13px;border-top:1px solid rgba(255,255,255,0.02)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .testi{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+      header .container{padding:12px}
+      .hero-head{font-size:28px}
+    }
+
+    /* small animations */
+    .fade{animation:fadeIn .9s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .pulse{animation:pulse 2.2s infinite cubic-bezier(.4,0,.6,1)}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,211,0,0.08)}70%{box-shadow:0 0 0 10px rgba(255,211,0,0)}100%{box-shadow:0 0 0 0 rgba(255,211,0,0)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo"><div class="mark">GH</div><div>
+        <div style="font-size:16px">GearHive</div>
+        <div style="font-size:12px;color:var(--muted)">Rent Smart. Create More.</div>
+      </div></div>
+
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#popular">Popular</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="ghost" href="#login">Log in</a>
+        <a class="cta" href="#popular">Rent Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-head">Rent Smart. Create More.</div>
+        <div class="hero-sub">Premium gadgets on rent — for creators, students and gamers. Short-term or long — we make tech affordable and simple.</div>
+        <div class="hero-cta">
+          <a href="#popular" class="cta">Rent Now</a>
+          <a class="ghost" href="#how">How it works</a>
+        </div>
+
+        <div class="chips">
+          <div class="chip">Same-day delivery</div>
+          <div class="chip">Verified devices</div>
+          <div class="chip">Secure payments</div>
+        </div>
+
+        <div style="margin-top:20px" class="card fade">
+          <strong>Start today —</strong>
+          <p style="margin:8px 0 0;color:var(--muted)">Pick a gadget, choose a duration, and get it delivered. Return hassle-free. No hidden fees.</p>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h4 style="margin-top:0">Top picks</h4>
+          <div class="grid" style="grid-template-columns:1fr;">
+            <div class="prod">
+              <div style="display:flex;gap:10px;align-items:center">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="14" rx="2" stroke="url(#g)" stroke-width="1.5"/></svg>
+                <div>
+                  <div style="font-weight:700">Sony A7 III</div>
+                  <div style="font-size:13px;color:var(--muted)">Hybrid mirrorless camera</div>
+                </div>
+              </div>
+              <div class="price">₹499/day</div>
+            </div>
+
+            <div class="prod" style="margin-top:12px">
+              <div style="display:flex;gap:10px;align-items:center">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+                <div>
+                  <div style="font-weight:700">PS5 Console</div>
+                  <div style="font-size:13px;color:var(--muted)">Next-gen gaming</div>
+                </div>
+              </div>
+              <div class="price">₹799/day</div>
+            </div>
+
+            <div class="prod" style="margin-top:12px">
+              <div style="display:flex;gap:10px;align-items:center">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="3" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+                <div>
+                  <div style="font-weight:700">MacBook Pro 14"</div>
+                  <div style="font-size:13px;color:var(--muted)">M1 / M2 options</div>
+                </div>
+              </div>
+              <div class="price">₹1199/day</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">About GearHive</h2>
+      <div class="flex">
+        <div style="flex:1">
+          <p style="margin-top:0;color:var(--muted)">GearHive is built for creators, students and gamers who need premium gadgets without the premium price tag. Our mission: make access to high-quality tech simple, affordable and reliable.</p>
+          <ul style="margin-top:12px;color:var(--muted);line-height:1.6">
+            <li><strong>Premium gadgets:</strong> Carefully maintained, verified devices.</li>
+            <li><strong>Low prices:</strong> Flexible plans for daily, weekly and monthly rentals.</li>
+            <li><strong>Easy rentals:</strong> Smooth checkout, secure payments and clear return policies.</li>
+          </ul>
+        </div>
+        <div style="width:320px">
+          <div class="card">
+            <strong>Ready to try?</strong>
+            <p style="margin:8px 0;color:var(--muted)">Browse categories and get same-day delivery in select cities.</p>
+            <a href="#popular" class="cta">Browse Gear</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <h2 class="section-title">How it works</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div class="feature" style="flex:1;min-width:220px">
+          <div style="font-size:18px;font-weight:800">1. Choose your gear</div>
+          <p>Pick from cameras, smartphones, consoles, laptops and audio gear. Use filters to find specs and add-ons.</p>
+        </div>
+        <div class="feature" style="flex:1;min-width:220px">
+          <div style="font-size:18px;font-weight:800">2. Select duration</div>
+          <p>Daily, weekly or monthly — pricing updates automatically. Add insurance or accessories at checkout.</p>
+        </div>
+        <div class="feature" style="flex:1;min-width:220px">
+          <div style="font-size:18px;font-weight:800">3. Delivery & return</div>
+          <p>Fast delivery to your door. Use our return labels or schedule a pick-up. Damage process is simple and transparent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR RENTALS -->
+    <section id="popular">
+      <h2 class="section-title">Popular Rentals</h2>
+      <p style="color:var(--muted)">Explore our most rented categories — curated for creators and gamers.</p>
+
+      <div class="grid" style="margin-top:16px;grid-template-columns:repeat(3,1fr)">
+        <div class="prod">
+          <div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M2 7h20v10H2z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h4>Cameras</h4>
+            <p>DSLRs, mirrorless & action cameras with lenses and gimbals.</p>
+          </div></div>
+        </div>
+
+        <div class="prod">
+          <div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h4>Smartphones</h4>
+            <p>Latest iOS & Android devices for shoots and tests.</p>
+          </div></div>
+        </div>
+
+        <div class="prod">
+          <div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h4>Consoles</h4>
+            <p>PS5, Xbox Series X and handhelds for gaming sessions.</p>
+          </div></div>
+        </div>
+
+        <div class="prod">
+          <div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h4>Laptops</h4>
+            <p>Macs and Windows laptops for editing, coding, and design.</p>
+          </div></div>
+        </div>
+
+        <div class="prod">
+          <div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h4>Audio Gear</h4>
+            <p>Headphones, microphones and portable speakers.</p>
+          </div></div>
+        </div>
+
+        <div class="prod">
+          <div style="display:flex;align-items:center;gap:12px"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>
+          <div>
+            <h4>Accessories</h4>
+            <p>Tripods, memory cards, chargers, controllers and cases.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why">
+      <h2 class="section-title">Why choose GearHive?</h2>
+      <div class="features">
+        <div class="feature">
+          <strong>Affordable pricing</strong>
+          <p>Transparent daily/weekly/monthly plans — no surprise fees.</p>
+        </div>
+        <div class="feature">
+          <strong>Verified gadgets</strong>
+          <p>Every device is inspected, cleaned, and tested before dispatch.</p>
+        </div>
+        <div class="feature">
+          <strong>Fast delivery</strong>
+          <p>Same-day dispatch in selected cities, reliable tracking and support.</p>
+        </div>
+        <div class="feature">
+          <strong>Secure payments</strong>
+          <p>Multiple payment options and encrypted checkout for peace of mind.</p>
+        </div>
+        <div class="feature">
+          <strong>24/7 support</strong>
+          <p>Live chat and call support for setup, returns and troubleshooting.</p>
+        </div>
+        <div class="feature">
+          <strong>Damage protection</strong>
+          <p>Optional insurance and clear damage policy to protect renters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews">
+      <h2 class="section-title">Customer reviews</h2>
+      <div class="testi">
+        <div class="item">
+          <p style="margin:0;font-weight:700">"Amazing kit for my short film — saved so much cost compared to buying."</p>
+          <p style="margin-top:10px;color:var(--muted)">— Priya, Filmmaker</p>
+        </div>
+        <div class="item">
+          <p style="margin:0;font-weight:700">"Delivered same day and returns were super easy. Will rent again."</p>
+          <p style="margin-top:10px;color:var(--muted)">— Arjun, Content Creator</p>
+        </div>
+        <div class="item">
+          <p style="margin:0;font-weight:700">"Great condition MacBook for a coding bootcamp. Fast support too."</p>
+          <p style="margin-top:10px;color:var(--muted)">— Sana, Student</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="section-title">FAQs</h2>
+      <div class="faq">
+        <details>
+          <summary>How do deposits work?</summary>
+          <p style="color:var(--muted)">We may hold a refundable security deposit depending on item value. Deposits are released after successful return and inspection.</p>
+        </details>
+        <details>
+          <summary>What if the device is damaged?</summary>
+          <p style="color:var(--muted)">Minor wear is expected. For accidental damage, optional insurance covers most cases. Otherwise, charges are applied proportionally to repair costs — we'll provide an estimate and photos.</p>
+        </details>
+        <details>
+          <summary>How long can I rent for?</summary>
+          <p style="color:var(--muted)">Choose daily, weekly, or monthly plans. Reach out for custom longer-term rentals.</p>
+        </details>
+        <details>
+          <summary>Do you offer pickups?</summary>
+          <p style="color:var(--muted)">Yes — scheduled pickups are available in supported cities. You can also return at drop-off points.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Get in touch</h2>
+      <div class="contact">
+        <div>
+          <p style="color:var(--muted)">Questions? Partnerships? Bulk rentals? Drop a message and we'll get back within one business day.</p>
+
+          <form id="contactForm" onsubmit="handleForm(event)">
+            <label for="name">Name</label>
+            <input id="name" name="name" required placeholder="Your name">
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="you@domain.com">
+
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" placeholder="+91-XXXXXXXXXX">
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us more..."></textarea>
+
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn" type="submit">Send message</button>
+              <button type="button" class="ghost" onclick="window.location='mailto:support@gearhive.example'">Email us</button>
+            </div>
+          </form>
+        </div>
+
+        <aside>
+          <div class="card">
+            <strong>Contact</strong>
+            <p style="margin:8px 0;color:var(--muted)">Email: <a href="mailto:support@gearhive.example">support@gearhive.example</a><br>Phone: +91-XXXXXXXXXX</p>
+            <div style="margin-top:8px">
+              <strong>Address</strong>
+              <p style="margin:6px 0;color:var(--muted)">Mumbai · Delhi · Bangalore (cities we operate in)</p>
+            </div>
+            <div style="margin-top:10px">
+              <strong>Hours</strong>
+              <p style="margin:6px 0;color:var(--muted)">Mon–Sun: 9:00 — 20:00</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>© <strong>GearHive</strong> 2025 • <span style="color:var(--muted)">Made for creators</span></div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a class="ghost" href="#faq">FAQ</a>
+        <a class="ghost" href="#contact">Contact</a>
+        <a class="ghost" href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      // Simple mock — replace with real API
+      alert('Thanks, ' + name + '! Your message was received. We\'ll reply to ' + email + '.');
+      e.target.reset();
+    }
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
